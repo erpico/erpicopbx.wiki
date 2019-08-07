@@ -215,3 +215,167 @@ POST /groups/{id}/save
   "result": "true" (bool)
 }
 ```
+## Получение списка телефонов
+GET /phones/list 
+
+Параметры запроса:
+* token - Токен пользователя
+* filter[mac] - MAC-адресс (string)
+* filter[model] - Модель (int)
+* filter[phone] - Номер (string)
+* filter[user_id] - ID пользователя (int)
+* filter[login] - Логин (string)
+* filter[rules] - ID правила набора (int)
+
+**Ответ:**
+```javascript
+{
+  "data": [
+    {  
+       default_phone: null
+       id: "1"
+       login: "login"
+       mac: "12:13:14:15:16:18:20"
+       model: "1"
+       phone: "ph_21345_G432"
+       rules: "1"
+       user_id: "405"
+     },
+   ... ],
+  "total_count": "416730",
+  "pos":0
+}
+```
+## Добавление\изменение телефона
+
+POST /phones/{id}/save
+
+Параметры запроса:
+* token - Токен пользователя
+* id: 0
+* phone: "phone_new"
+* model: "1"
+* mac: "mac"
+* user_id: 1
+* login: "login_new"
+* password: "password"
+* rules: 1
+* default_phone: "default_pphone"
+
+**Ответ:**
+```javascript
+{
+  "message": "Операция прошла успешно" (string)
+  "result": "true" (bool)
+}
+```
+## Получение списка очередей
+GET /queues/list 
+
+Параметры запроса:
+* token - Токен пользователя
+* filter[id]: 1
+* filter[name]: "name"
+* filter[fullname]: "fullname"
+* filter[url]: "erpico.ru"
+* filter[close_on_hangup]: 1
+* filter[sl]: 20
+* filter[viq]: 1
+* filter[service_id]: 0
+* filter[pattern]: "pattern_name"
+* filter[hidden]: 0
+
+**Ответ:**
+```javascript
+{
+  "data": [
+    {  
+       close_on_hangup: "1"
+       description: "qwertttttt"
+       fullname: "Тестовая"
+       hidden: "0"
+       id: "14"
+       name: "main"
+       pattern: "first"
+       service_id: "0"
+       sl: "20"
+       url: "about:blank"
+       viq: "1"
+     },
+   ... ],
+  "total_count": "416730",
+  "pos":0
+}
+```
+## Добавление\изменение очереди
+
+POST /queues/{id}/save
+
+Параметры запроса:
+* token - Токен пользователя
+* id: 0
+* name: code
+* fullname: name
+* description: description
+* url: url
+* close_on_hangup: 20
+* sl: 1447
+* pattern: first
+* service_id: 8
+* viq: 1
+* hidden: 0
+
+**Ответ:**
+```javascript
+{
+  "message": "Операция прошла успешно" (string)
+  "result": "true" (bool)
+}
+```
+## Получение списка каналов
+GET /channels/list 
+
+Параметры запроса:
+* token - Токен пользователя
+* filter[id]: 1
+* filter[provider]: 1
+* filter[login]: "login"
+* filter[phone]: "phone_number"
+* filter[rules]: 4
+
+**Ответ:**
+```javascript
+{
+  "data": [
+    {  
+      id: "1"
+      login: "admin"
+      phone: "phone_number"
+      provider: "1"
+      rules: "1"
+     },
+   ... ],
+  "total_count": "416730",
+  "pos":0
+}
+```
+## Добавление\изменение канала
+
+POST /channels/{id}/save
+
+Параметры запроса:
+* token - Токен пользователя
+* id: 0 - id канала
+* phone: phne_test - телефон
+* provider: 2 - id провайдера
+* login: admin_test - логин
+* password: admin_testtt - пароль
+* rules: 2 - id правила
+
+**Ответ:**
+```javascript
+{
+  "message": "Операция прошла успешно" (string)
+  "result": "true" (bool)
+}
+```
