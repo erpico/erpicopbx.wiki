@@ -203,7 +203,7 @@ POST /groups/{id}/save
 
 Параметры запроса:
 * token - Токен пользователя
-* id - "1" id сохраняемой группы (int) /* 0 если добавляем группу */
+* id - "1" - id сохраняемой группы (int) /* 0 если добавляем группу */
 * name - "test" - наименование группы (string)
 * description- "тест " - описание группы (string)
 * list_users_ids- "1,2,3" - id пользователей  которые входят в группу(strig)
@@ -226,20 +226,21 @@ GET /phones/list
 * filter[user_id] - ID пользователя (int)
 * filter[login] - Логин (string)
 * filter[rules] - ID правила набора (int)
+* filter[default_phone] - Внешний номер по умолчанию (string)
 
 **Ответ:**
 ```javascript
 {
   "data": [
     {  
-       default_phone: null
-       id: "1"
-       login: "login"
-       mac: "12:13:14:15:16:18:20"
-       model: "1"
-       phone: "ph_21345_G432"
-       rules: "1"
-       user_id: "405"
+       "default_phone": null /*Внешний номер по умолчанию */
+       "id": "1" /*id телефона*/
+       "login": "login" /* логин */
+       "mac": "12:13:14:15:16:18:20" /* MAC-адрес*/
+       "model": "model_code" /* код модели */
+       "phone": "ph_21345_G432" /* телефон*/
+       "rules": "rule_code" /* код правила набора*/
+       "user_id": "405" /* id пользователя*/
      },
    ... ],
   "total_count": "416730",
@@ -252,15 +253,15 @@ POST /phones/{id}/save
 
 Параметры запроса:
 * token - Токен пользователя
-* id: 0
-* phone: "phone_new"
-* model: "1"
-* mac: "mac"
-* user_id: 1
-* login: "login_new"
-* password: "password"
-* rules: 1
-* default_phone: "default_pphone"
+* id - "0" - id телефона /* 0 если добавляем телефон*/ (int)
+* phone - "phone_new" - телефон (string)
+* model - "mode_code" - код модели (string)
+* mac - "mac" - MAC-адрес (string)
+* user_id - "1" - id пользователя (int)
+* login - "login_new" - логин (string)
+* password - "password" - пароль (string)
+* rules - "rule_code" - код правила набора (string)
+* default_phone - "default_phone" - внешний номер по умолчанию (string)
 
 **Ответ:**
 ```javascript
@@ -274,33 +275,33 @@ GET /queues/list
 
 Параметры запроса:
 * token - Токен пользователя
-* filter[id]: 1
-* filter[name]: "name"
-* filter[fullname]: "fullname"
-* filter[url]: "erpico.ru"
-* filter[close_on_hangup]: 1
-* filter[sl]: 20
-* filter[viq]: 1
-* filter[service_id]: 0
-* filter[pattern]: "pattern_name"
-* filter[hidden]: 0
+* filter[id] - Id очереди (int)
+* filter[name] - Код очереди (string)
+* filter[fullname] - Название очереди (string)
+* filter[url] - Адрес скрипта обработки (URI) (string)
+* filter[close_on_hangup] - Закрытие страницы после обработки  /* (0 - выключено, либо число секунд до закрытия) */ (int)
+* filter[sl] - Уровень качества  /* (в процентах) */ (int)
+* filter[viq] - Приоритетная очередь /* (0 - нет, 1 - да) */ (int)
+* filter[service_id] - Id сервиса (string)
+* filter[pattern] - Код шаблона (string)
+* filter[hidden] - Скрытая очередь /* (0 - нет, 1 - да) */ (int)
 
 **Ответ:**
 ```javascript
 {
   "data": [
     {  
-       close_on_hangup: "1"
-       description: "qwertttttt"
-       fullname: "Тестовая"
-       hidden: "0"
-       id: "14"
-       name: "main"
-       pattern: "first"
-       service_id: "0"
-       sl: "20"
-       url: "about:blank"
-       viq: "1"
+       "close_on_hangup": "1" /* Закрытие страницы после обработки  (0 - выключено, либо число секунд до закрытия) */
+       "description": "qwertttttt" /* Описание*/
+       "fullname": "Тестовая" /* Название очереди*/
+       "hidden": "0" /* Скрытая очередь*/
+       "id": "14" /* id*/
+       "name": "main" /* код очереди*/
+       "pattern": "first" /* код шаблона*/
+       "service_id": "0" /* id сервиса */
+       "sl": "20" /* уровень качества */ 
+       "url": "about:blank" /* Адрес скрипта обработки (URI) */
+       "viq": "1" /* Приоритетная очередь */
      },
    ... ],
   "total_count": "416730",
@@ -312,18 +313,18 @@ GET /queues/list
 POST /queues/{id}/save
 
 Параметры запроса:
-* token - Токен пользователя
-* id: 0
-* name: code
-* fullname: name
-* description: description
-* url: url
-* close_on_hangup: 20
-* sl: 1447
-* pattern: first
-* service_id: 8
-* viq: 1
-* hidden: 0
+* token - Токен пользователя 
+* id - 0 - Id очереди (int)
+* name - code - Код очереди (string)
+* fullname - name - Название очереди (string)
+* description - description - Описание очереди (string)
+* url - url - Адрес скрипта обработки (string)
+* close_on_hangup - 20 -Закрытие страницы после обработки  /* (0 - выключено, либо число секунд до закрытия) */ (int)
+* sl - 1447 - Уровень качества (int)
+* pattern - first - Код шаблона (string)
+* service_id - 8 - Id сервиса (int)
+* viq - 1 - Приоритетная очередь (int)
+* hidden - 0 - Скрытая очерель (int)
 
 **Ответ:**
 ```javascript
@@ -337,22 +338,22 @@ GET /channels/list
 
 Параметры запроса:
 * token - Токен пользователя
-* filter[id]: 1
-* filter[provider]: 1
-* filter[login]: "login"
-* filter[phone]: "phone_number"
-* filter[rules]: 4
+* filter[id] - "1" - Id канала (int)
+* filter[provider] - "provider_code" - Код провайдера (string)
+* filter[login] - "login" - Логин (string)
+* filter[phone] - "phone_number" - Телефон (string)
+* filter[rules] - "rule_code" - Код правила обработки (string)
 
 **Ответ:**
 ```javascript
 {
   "data": [
     {  
-      id: "1"
-      login: "admin"
-      phone: "phone_number"
-      provider: "1"
-      rules: "1"
+      "id": "1"  /*Id канала ( 0 если добавляем) (int)*/
+      "login": "admin" /* Логин (string)*/
+      "phone": "phone_number" /* Телефон (string)*/
+      "provider": "provide_code" /* Код провайдера (string)*/
+      "rules": "rule_code" /* Код правила обработки (string) */
      },
    ... ],
   "total_count": "416730",
@@ -365,12 +366,12 @@ POST /channels/{id}/save
 
 Параметры запроса:
 * token - Токен пользователя
-* id: 0 - id канала
-* phone: phne_test - телефон
-* provider: 2 - id провайдера
-* login: admin_test - логин
-* password: admin_testtt - пароль
-* rules: 2 - id правила
+* id - "0" - Id канала
+* phone - "phne_test" - Телефон (string)
+* provider - "provider_code - Код провайдера (string)
+* login - "admin_test" - Логин (string)
+* password - "admin_testtt" - Пароль (string)
+* rules - "rule_code" - Правило обработки (string)
 
 **Ответ:**
 ```javascript
